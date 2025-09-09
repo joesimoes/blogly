@@ -12,6 +12,8 @@ gem "pg", "~> 1.5"
 
 gem "erb"
 gem "bcrypt"
+gem "jwt"
+gem "graphql"
 
 gem "pry", group: :development
 gem "rerun", group: :development
