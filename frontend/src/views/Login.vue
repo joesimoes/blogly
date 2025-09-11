@@ -19,7 +19,9 @@
 
 <script setup>
 import { ref } from "vue";
-import { useAuthStore } from "../stores/auth"
+import { useAuthStore } from "../stores/auth";
+import { useRouter } from "vue-router";
+const router = useRouter();
 
 const auth = useAuthStore();
 
@@ -27,13 +29,48 @@ const email = ref("");
 const password = ref("");
 const errorMessage = ref("");
 
-function handleLogin() {
-  const fakeToken = "jwt-token-placeholder";
-  auth.setToken(fakeToken);
-  auth.setUser({ email: email.value })
+async function handleLogin() {
+  const query = `
+    mutation($email: String!, $password: String!) {
+      login(email: $email, password: $password) {
+        token
+        user {
+          id
+          email
+        }
+      }
+    }
+  `;
 
-  console.log("Token stored in Pinia:", auth.token)
-  console.log("User stored in Pinia:", auth.user)
+  try {
+    const res = await fetch("http://localhost:4567/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        variables: {
+          email: email.value,
+          password: password.value,
+        },
+      }),
+    });
+
+    const data = await res.json();
+    console.log("Login response:", data);
+
+    if (data.errors) {
+      errorMessage.value = data.errors[0].message;
+    } else {
+      const { token, user } = data.data.login;
+      localStorage.setItem("token", token);
+      console.log("Logged in as:", user);
+      errorMessage.value = "";
+      router.push("/posts")
+    }
+  } catch (err) {
+    console.log(err)
+    errorMessage.value = "Network error";
+  }
 }
 </script>
 

@@ -1,6 +1,9 @@
 require_relative "config/environment"
 require_relative "app"
 require "rack/cors"
+require "bundler/setup"
+require "sinatra"
+require "./app"
 
 use Rack::Cors do
   allow do
@@ -12,4 +15,4 @@ use Rack::Cors do
   end
 end
 
-run Blogly
+run Blogly.new

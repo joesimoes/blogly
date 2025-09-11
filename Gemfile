@@ -16,6 +16,10 @@ gem "bcrypt"
 gem "jwt"
 gem "graphql"
 
+# debugging
 gem "pry", group: :development
 gem "rerun", group: :development
 gem "racksh", group: :development
+
+# websockets
+gem 'faye-websocket'

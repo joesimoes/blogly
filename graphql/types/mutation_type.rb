@@ -14,6 +14,11 @@ module Types
       argument :password, String, required: true
     end
 
+    field :create_post, Types::PostType, null: false do
+      argument :title, String, required: true
+      argument :body, String, required: true
+    end
+
     def signup(name:, email:, password:)
       user = User.create!(name: name, 
                           email: email, 
@@ -33,6 +38,13 @@ module Types
       else
         raise GraphQL::ExecutionError, "Invalid credentials"
       end
+    end
+
+    def create_post(title:, body:)
+      user = context[:current_user]
+      raise GraphQL::ExecutionError, "Not logged in " unless user 
+
+      Post.create!(user_id: user.id, title: title, body: body)
     end
   end
 end

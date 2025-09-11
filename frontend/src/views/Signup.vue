@@ -23,6 +23,8 @@
 
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+const router = useRouter();
 
 const name = ref("");
 const email = ref("");
@@ -67,6 +69,7 @@ async function handleSignup() {
       localStorage.setItem("token", token);
       console.log("New user created:", user);
       errorMessage.value = "";
+      router.push("/login")
     }
   } catch (err) {
     console.log(err)
