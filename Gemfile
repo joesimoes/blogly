@@ -5,6 +5,7 @@ ruby ">= 3.1.0"
 gem "sinatra", "~> 3.2"
 gem "sinatra-activerecord", "~> 2.0"
 gem "rake"
+gem "rack-cors"
 
 gem "puma"
 

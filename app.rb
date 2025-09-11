@@ -2,6 +2,7 @@ require "sinatra"
 require "sinatra/activerecord"
 require "./models/user"
 require "./config/routes"
+require "./graphql/schema.rb"
 
 set :database_file, "database.yml"
 enable :sessions
@@ -19,7 +20,7 @@ class Blogly < Sinatra::Base
       variables: request_payload["variables"],
       context: {
         current_user: current_user,
-        encode_token: method(:encode_token)
+        encode_token: ->(payload) { JwtHelper.encode(payload) }
       }
     )
 
