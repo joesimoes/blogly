@@ -63,7 +63,7 @@ async function handleLogin() {
     } else {
       const { token, user } = data.data.login;
       localStorage.setItem("token", token);
-      console.log("Logged in as:", user);
+      localStorage.setItem("user", JSON.stringify(user))
       errorMessage.value = "";
       router.push("/posts")
     }
