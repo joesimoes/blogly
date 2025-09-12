@@ -4,11 +4,11 @@
       <div class="navbar-brand">
         <h1 class="title is-4">Blogly</h1>
       </div>
-      <div class="navbar-end">
-        <span v-if="currentUser" class="navbar-item">
-          Logged in as {{ currentUser.email }} 
+      <div v-if="auth.user" class="navbar-end">
+        <span class="navbar-item">
+          Logged in as {{ auth.user.email }}
         </span>
-        <a v-if="currentUser" class="navbar-item" @click="logout">
+        <a class="navbar-item" @click="auth.logout">
           Logout
         </a>
       </div>
@@ -21,9 +21,11 @@
 </template>
 
 <script setup>
+  import { useAuthStore } from "./stores/auth"
   import { ref, onMounted } from "vue"
   import { useRouter } from "vue-router";
   const router = useRouter();
+  const auth = useAuthStore();
 
   const currentUser = ref(null)
 
@@ -33,11 +35,4 @@
       currentUser.value = JSON.parse(storedUser)
     }
   })
-
-  function logout() {
-    localStorage.removeItem("token")
-    localStorage.removeItem("user")
-    currentUser.value = null
-    router.push("/login")
-  }
 </script>

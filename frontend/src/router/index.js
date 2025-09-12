@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAuthStore } from "../stores/auth"
 import Login from "../views/Login.vue"
 import Signup from "../views/Signup.vue"
 import Posts from "../views/Posts.vue"
@@ -17,12 +18,10 @@ const router = createRouter({
   routes,
 })
 
-router.beforeEach((to, from, next) => {
-  const isLoggedIn = !!localStorage.getItem("token")
-  if (to.meta.requiresAuth && !isLoggedIn) {
-    next("/login")
-  } else {
-    next()
+router.beforeEach((to) => {
+  const auth = useAuthStore();
+  if (to.meta.requiresAuth && !auth.token) {
+    return { path: "/login" }
   }
 })
 

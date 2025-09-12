@@ -1,23 +1,28 @@
-import { defineStore } from "pinia";
+import { defineStore } from "pinia"
+import { useRouter } from "vue-router"
 
-export const useAuthStore = defineStore("auth", {
-  state: () => ({
-    token: localStorage.getItem("token") || null,
-    user: null,
-  }),
+import { ref } from "vue"
 
-  actions: {
-    setToken(token) {
-      this.token = token;
-      localStorage.setItem("token", token);
-    },
-    setUser(user) {
-      this.user = user;
-    },
-    clearAuth() {
-      this.token = null;
-      this.user = null;
-      localStorage.removeItem("token");
-    },
-  },
-});
+export const useAuthStore = defineStore("auth", () => {
+  const user = ref(null)
+  const token = ref(localStorage.getItem("token") || null)
+  const router = useRouter();
+
+  function setUser(newUser, newToken) {
+    user.value = newUser
+    token.value = newToken
+
+    if (newToken) {
+      localStorage.setItem("token", newToken)
+    }
+  }
+
+  function logout() {
+    user.value = null
+    token.value = null
+    localStorage.removeItem("token")
+    router.push("/login")
+  }
+
+  return { user, token, setUser, logout }
+})
